@@ -1,0 +1,6 @@
+from models.order import Order
+from eventsystem.base_event import Event
+
+class OrderObserver:
+    def on_event_processed(self, order: Order, event: Event): ...
+    def on_status_changed(self, order: Order, old_status: str, new_status: str): ...
